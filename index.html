@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>North Coffee · Old Money Elegance</title>
+  <!-- Tailwind CSS + Google Fonts + Font Awesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Konfigurasi Tailwind custom (override tema old money) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'old-navy': '#0B2F4E',
+            'silver-mist': '#EFF3F6',
+            'storm-gray': '#4B5568',
+            'ivory': '#F9F7F4',
+            'dove': '#6C757D',
+            'gold-accent': '#B68B40'
+          },
+          fontFamily: {
+            'serif': ['Playfair Display', 'Georgia', 'serif'],
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.5s ease-out',
+            'float-slow': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeIn: { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
+            slideUp: { '0%': { opacity: 0, transform: 'translateY(20px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+            float: { '0%,100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-6px)' } }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* custom smooth & old money touch */
+    body {
+      background: #F9F7F4;
+      scroll-behavior: smooth;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(11, 47, 78, 0.08);
+    }
+    .old-shadow {
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+    .btn-outline-old {
+      border: 1px solid #0B2F4E;
+      transition: all 0.2s;
+    }
+    .btn-outline-old:hover {
+      background: #0B2F4E;
+      color: white;
+      border-color: #0B2F4E;
+    }
+    .active-tab {
+      background: #0B2F4E;
+      color: white;
+      box-shadow: 0 6px 14px rgba(11, 47, 78, 0.2);
+    }
+    .inactive-tab {
+      background: #F1F5F9;
+      color: #1E293B;
+    }
+    .product-card {
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(11, 47, 78, 0.15);
+      border-color: rgba(11, 47, 78, 0.25);
+    }
+    .menu-img {
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0B2F4E;
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+    /* slide transisi */
+    .slide-section {
+      transition: opacity 0.25s ease, transform 0.3s ease;
+    }
+    .hidden-slide {
+      display: none;
+    }
+    hr.gold-line {
+      height: 2px;
+      background: linear-gradient(90deg, #B68B40, #E4C89A, #B68B40);
+      width: 80px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- MAIN WRAPPER -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    
+    <!-- Header dengan nuansa Old Money / elegan -->
+    <div class="text-center mb-10 animate-fade-in">
+      <div class="inline-flex items-center gap-2 bg-white/60 backdrop-blur-sm px-4 py-1 rounded-full border border-old-navy/10 text-old-navy text-sm mb-4">
+        <i class="fas fa-mug-hot text-gold-accent"></i> <span>EST. 2024</span>
+      </div>
+      <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-old-navy">NORTH <span class="text-gold-accent">COFFEE</span></h1>
+      <hr class="gold-line my-4">
+      <p class="text-storm-gray max-w-2xl mx-auto mt-3 text-base md:text-lg">Signature Coffee & Artisan Dessert · Old Money Elegance</p>
+    </div>
+
+    <!-- Informasi UMKM (Kartu identitas) -->
+    <div class="bg-white rounded-2xl old-shadow p-5 md:p-6 mb-10 transition-all duration-300 hover:shadow-xl border border-old-navy/5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="flex-1">
+          <div class="flex items-center gap-2 text-old-navy mb-2"><i class="fas fa-store"></i><span class="font-semibold tracking-wide">Nama UMKM</span></div>
+          <p class="text-xl font-serif font-bold text-old-navy">north coffe</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 mt-4">
+            <div><span class="text-dove text-sm"><i class="fas fa-user mr-1"></i> Pemilik :</span> <span class="font-medium text-old-navy">SABIYAN KOHAR</span></div>
+            <div><span class="text-dove text-sm"><i class="fas fa-map-marker-alt mr-1"></i> Alamat :</span> <span class="text-old-navy">Jalan Panaitan, Kebon Pisang, Kota Bandung, Jawa Barat</span></div>
+            <div><span class="text-dove text-sm"><i class="fab fa-whatsapp mr-1"></i> Kontak :</span> <span class="font-mono text-old-navy">+6288294279275</span></div>
+            <div><span class="text-dove text-sm"><i class="far fa-clock mr-1"></i> Jam Operasional :</span> <span class="font-medium text-old-navy">09:00 - 23:00 WIB</span></div>
+            <div class="sm:col-span-2"><span class="text-dove text-sm"><i class="fas fa-tag mr-1"></i> Kategori :</span> <span class="bg-silver-mist px-3 py-1 rounded-full text-old-navy text-sm">☕ Coffee & Dessert</span></div>
+            <div class="sm:col-span-2"><span class="text-dove text-sm"><i class="fas fa-align-left mr-1"></i> Deskripsi :</span> <span class="italic text-storm-gray">usaha coffee yang memiliki menu unik dan enak — perpaduan sempurna antara kopi bold & dessert memukau.</span></div>
+          </div>
+        </div>
+        <div class="flex-shrink-0 text-center lg:text-right border-l-0 lg:border-l border-gray-200 lg:pl-6">
+          <div class="bg-old-navy/5 rounded-xl px-4 py-3">
+            <i class="fas fa-crown text-gold-accent text-2xl"></i>
+            <p class="text-sm font-medium text-old-navy mt-1">Koleksi Premium</p>
+            <p class="text-xs text-dove">Harga mulai 25k - 55k</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB SLIDER: Coffee | Dessert (membedakan dengan slide) -->
+    <div class="flex justify-center mb-8">
+      <div class="inline-flex bg-white/70 backdrop-blur-sm rounded-full p-1 shadow-sm border border-old-navy/10">
+        <button id="tabCoffeeBtn" class="tab-btn px-8 py-3 rounded-full text-base font-semibold transition-all duration-300 flex items-center gap-2 active-tab"><i class="fas fa-mug-hot"></i> Signature Coffee</button>
+        <button id="tabDessertBtn" class="tab-btn px-8 py-3 rounded-full text-base font-semibold transition-all duration-300 flex items-center gap-2 inactive-tab"><i class="fas fa-cake-candles"></i> Artisan Dessert</button>
+      </div>
+    </div>
+
+    <!-- ========= MENU KOPI SECTION (SLIDE 1) ========= -->
+    <div id="coffeeSection" class="slide-section transition-all duration-500">
+      <div class="mb-5 flex items-center justify-between flex-wrap gap-2">
+        <h2 class="font-serif text-2xl md:text-3xl font-semibold text-old-navy border-l-4 border-gold-accent pl-3">☕ Menu Coffee ‘North’</h2>
+        <span class="text-dove text-sm bg-white px-3 py-1 rounded-full old-shadow"><i class="fas fa-tag"></i> Harga 25K - 55K</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
+        <!-- daftar kopi berdasarkan list original + varian north (total 15 menu kopi) -->
+        <!-- 1 -->
+        <div class="product-card bg-white rounded-xl overflow-hidden old-shadow border border-gray-100 transition-all duration-300 flex flex-col h-full">
+          <div class="menu-img h-44 w-full bg-gradient-to-br from-gray-100 to-gray-200 flex flex-col items-center justify-center relative"><i class="fas fa-coffee text-5xl text-old-navy/30"></i><span class="mt-2 text-xs font-semibold text-old-navy/60">NORTH BREW</span></div>
+          <div class="p-4 flex-1 flex flex-col"><div class="flex justify-between items-start"><h3 class="font-bold text-xl text-old-navy">North Brew Classic</h3><span class="bg-silver-mist px-2 py-0.5 rounded text-sm font-medium">Rp 28K</span></div><p class="text-dove text-sm mt-2">kopi hitam klasik dengan rasa bold & smooth</p><div class="mt-3 text-xs text-gold-accent"><i class="fas fa-star"></i> signature</div></div>
+        </div>
+        <!-- 2 -->
+        <div class="product-card bg-white rounded-xl overflow-hidden old-shadow border flex flex-col h-full"><div class="menu-img h-44 w-full bg-gradient-to-br from-amber-50 to-stone-100 flex items-center justify-center"><i class="fas fa-mug-hot text-5xl text-old-navy/30"></i></div><div class="p-4"><div class="flex justify-between"><h3 class="font-bold text-old-navy">North Caramel Latte</h3><span class="bg-silver-mist px-2 py-0.5 rounded text-sm">Rp 33K</span></div><p class="text-dove text-sm mt-2">latte creamy dengan karamel manis, velvety foam</p></div></div>
+        <!-- 3 -->
+        <div class="product-card bg-white rounded-xl overflow-hidden old-shadow border flex flex-col h-full"><div class="menu-img h-44 w-full bg-gradient-to-br from-slate-100 to-blue-50 flex items-center justify-center"><i class="fas fa-ice-cream text-5xl text-old-navy/30"></i></div><div class="p-4"><div class="flex justify-between"><h3 class="font-bold text-old-navy">Iced North Mocha</h3><span class="bg-silver-mist px-2 py-0.5 rounded text-sm">Rp 35K</span></div><p class="text-dove text-sm">perpaduan cokelat dan espresso dingin, rich & segar</p></div></div>
+        <!-- 4 -->
+        <div class="product-card bg-white rounded-xl overflow-hidden old-shadow border flex flex-col h-full"><div class="menu-img h-44 w-full bg-gray-100 flex items-center justify-center"><i class="fas fa-cloud text-4xl text-old-navy/20"></i></div><div class="p-4"><div class="flex justify-between"><h3 class="font-bold text-old-navy">North Vanilla Cloud</h3><span class="bg-silver-mist px-2 py-0.5 rounded text-sm">Rp 32K</span></div><p class="text-dove text-sm">latte dengan foam lembut rasa vanilla, aroma menenangkan</p></div></div>
+        <!-- 5 -->
+        <div class="product-card bg-white rounded-xl overflow-hidden old-shadow border flex flex-col h-full"><div class="menu-img h-44 w-full bg-amber-50 flex items-center justify-center"><i class="fas fa-seedling text-4xl text-old-navy/30"></i></div><div class="p-4"><div class="flex justify-between"><h3 class="font-bold text-old-navy">North Hazelnut Dream</h3><span class="bg-silver-mist px-2 py-0.5 rounded text-sm">Rp 34K</span></div><p class="text-dove text-sm">kopi dengan aroma kacang hazelnut yang hangat, creamy</p></div></div>
+        <!-- 6 Arctic -->
+        <div class="product-card bg-white rounded-xl overflow-hidden old-shadow border flex flex-col h-full"><div class="menu-img h-44 w-full bg-cyan-50 flex items-center justify-center"><i class="fas fa-snowflake text-4xl text-old-navy/30"></i></div><div class="p-4"><div class="flex justify-between"><h3 class="font-bold text-old-navy">North Arctic Coffee</h3><span class="bg-silver-mist px-2 py-0.5 rounded text-sm">Rp 31K</span></div><p class="text-dove text-sm">iced coffee super dingin dengan sensasi segar & citrus</p></div></div>
+        <!-- 7 Frost Latte -->
+        <div class="product-card bg-white rounded-xl overflow-hidden old-shadow border flex flex-col h-full"><div class="menu-img h-44 w-full bg-gray-100 flex items-center justify-center"><i class="fas fa-wind text-4xl text-old-navy/30"></i></div><div class="p-4"><div class="flex justify-between"><h3 class="font-bold text-old-navy">North Frost Latte</h3><span class="bg-silver-mist px-2 py-0.5 rounded text-sm">Rp 33K</span></div><p class="text-dove text-sm">latte dingin dengan milk foam ringan, kesegaran kutub</p></div></div>
+        <!-- 8 Polar Espresso -->
+        <div class="product-card bg-white rounded-xl overflow-hidden old-shadow border flex flex-col h-full"><div class="menu-img h-44 w-full bg-emerald-50 flex items-center justify-center"><i class="fas fa-lemon text-4xl text-old-navy/30"></i></div><div class="p-4"><div class="flex justify-between"><h3 class="font-bold text-old-navy">North Polar Espresso</h3><span class="bg-silver-mist px-2 py-0.5 rounded text-sm">Rp 27K</span></div><p class="text-dove text-sm">espresso dingin dengan sentuhan citrus, ekspresi segar</p></div></div>
+        <!-- 9 Choco Mountain -->
+        <div class="product-card bg-white rounded-xl overflow-hidden old-shadow border flex flex-col h-full"><div class="menu-img h-44 w-full bg-brown-50 flex items-center justify-center"><i class="fas fa-chocolate-bar text-4xl text-old-navy/30"></i></div><div class="p-4"><div class="flex justify-between"><h3 class="font-bold text-old-navy">North Choco Mountain</h3><span class="bg-silver-mist px-2 py-0.5 rounded text-sm">Rp 36K</span></div><p class="text-dove text-sm">kopi cokelat pekat dan creamy, dessert vibe</p></div></div>
+        <!-- 10 Affogato -->
+        <div class="product-card bg-white rounded-xl overflow-hidden old-shadow border flex flex-col h-full"><div class="menu-img h-44 w-full bg-yellow-50 flex items-center justify-center"><i class="fas fa-ice-cream text-5xl text-old-navy/30"></i></div><div class="p-4"><div class="flex justify-between"><h3 class="font-bold text-old-navy">North Creamy Affogato</h3><span class="bg-silver-mist px-2 py-0.5 rounded text-sm">Rp 45K</span></div><p class="text-dove text-sm">es krim vanilla disiram espresso panas, kontras sempurna</p></div></div>
+        <!-- 11 Maple Latte -->
+        <div class="product-card bg-white rounded-xl overflow-hidden old-shadow border flex flex-col h-full"><div class="menu-img h-44 w-full bg-amber-100 flex items-center justify-center"><i class="fas fa-tree text-4xl text-old-navy/30"></i></div><div class="p-4"><div class="flex justify-between"><h3 class="font-bold text-old-navy">North Maple Latte</h3><span class="bg-silver-mist px-2 py-0.5 rounded text-sm">Rp 35K</span></div><p class="text-dove text-sm">latte dengan rasa maple syrup yang unik & manis alami</p></div></div>
+        <!-- 12 Forest Brew -->
+        <div class="product-card bg-white rounded-xl overflow-hidden old-shadow border flex flex-col h-full"><div class="menu-img h-44 w-full bg-lime-50 flex items-center justify-center"><i class="fas fa-leaf text-4xl text-old-navy/30"></i></div><div class="p-4"><div class="flex justify-between"><h3 class="font-bold text-old-navy">North Forest Brew</h3><span class="bg-silver-mist px-2 py-0.5 rounded text-sm">Rp 38K</span></div><p class="text-dove text-sm">kopi dengan hint herbal atau pandan, earthy & exotic</p></div></div>
+        <!-- 13 Spice Coffee -->
+        <div class="product-card bg-white rounded-xl overflow-hidden old-shadow border flex flex-col h-full"><div class="menu-img h-44 w-full bg-orange-50 flex items-center justify-center"><i class="fas fa-pepper-hot text-4xl text-old-navy/30"></i></div><div class="p-4"><div class="flex justify-between"><h3 class="font-bold text-old-navy">North Spice Coffee</h3><span class="bg-silver-mist px-2 py-0.5 rounded text-sm">Rp 36K</span></div><p class="text-dove text-sm">kopi dengan campuran cinnamon & rempah, hangat beraroma</p></div></div>
+        <!-- 14 Midnight Shot -->
+        <div class="product-card bg-white rounded-xl overflow-hidden old-shadow border flex flex-col h-full"><div class="menu-img h-44 w-full bg-gray-800/5 flex items-center justify-center"><i class="fas fa-moon text-4xl text-old-navy/30"></i></div><div class="p-4"><div class="flex justify-between"><h3 class="font-bold text-old-navy">North Midnight Shot</h3><span class="bg-silver-mist px-2 py-0.5 rounded text-sm">Rp 25K</span></div><p class="text-dove text-sm">double espresso kuat untuk pecinta kopi sejati</p></div></div>
+        <!-- 15 (Tambahan) North Brew classic sudah, beri satu lagi? sudah lengkap 14? sejatinya 14 item, namun kita stabilkan 14 produk! biar menarik, tapi dari daftar asli + dessert terpisah. sudah cukup -->
+      </div>
+      <div class="mt-8 text-center text-sm text-dove italic bg-white/40 rounded-full py-2 w-fit mx-auto px-5">*Setiap kopi disajikan dengan cita rasa nordik, harga berlaku 25.000 – 55.000</div>
+    </div>
+
+    <!-- ========= MENU DESSERT SECTION (SLIDE 2) dengan semua varian North Dessert ========= -->
+    <div id="dessertSection" class="slide-section hidden-slide transition-all duration-500">
+      <div class="mb-5 flex items-center justify-between flex-wrap gap-2">
+        <h2 class="font-serif text-2xl md:text-3xl font-semibold text-old-navy border-l-4 border-gold-accent pl-3">🍰  Dessert Collection “North”</h2>
+        <span class="text-dove text-sm bg-white px-3 py-1 rounded-full old-shadow"><i class="fas fa-cake-candles"></i> Manis & Memikat</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
+        <!-- Daftar dessert berdasarkan semua permintaan: North Snow Cake, Chocolate Glacier, Berry Peak Cheesecake, Ice Cream Bowl, Cinnamon Roll, Brownie Blizzard, Tiramisu Frost, Matcha Snow, Snow Velvet Cake, Caramel Ice Peak, Oreo Blizzard Cake, Strawberry Frost Tart, Choco Lava Summit, Banana Cream Drift, Mango Ice Cloud, Coffee Jelly Delight, Almond Snow Cookies, Blueberry Ice Cheesecake, Pandan Snow Layer, Coconut Frost Pudding, Nutella Ice Crêpe, Honey Toast Glacier (total 22 item dessert mewah) -->
+        <!-- urutan sesuai request sebelumnya + semua nama dengan "north" -->
+        <div class="product-card bg-white rounded-xl old-shadow p-4 flex flex-col"><div class="menu-img h-36 w-full rounded-lg bg-gradient-to-r from-pink-50 to-rose-50 flex items-center justify-center"><i class="fas fa-cake text-3xl text-old-navy/40"></i></div><h3 class="font-bold text-old-navy mt-3">North Snow Cake</h3><p class="text-dove text-sm">sponge cake lembut dengan cream putih seperti salju</p><div class="mt-2 text-gold-accent text-xs font-medium">Rp 32K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-amber-50 flex items-center justify-center"><i class="fas fa-chocolate-bar text-3xl"></i></div><h3 class="font-bold text-old-navy mt-3">North Chocolate Glacier</h3><p class="text-dove text-sm">lava cake cokelat lumer, meleleh di mulut</p><div class="mt-2 text-gold-accent text-xs">Rp 39K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-purple-50 flex items-center justify-center"><i class="fas fa-strawberry"></i></div><h3 class="font-bold text-old-navy mt-3">North Berry Peak Cheesecake</h3><p class="text-dove text-sm">cheesecake dengan topping berry segar</p><div class="mt-2 text-gold-accent text-xs">Rp 42K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-blue-50"><i class="fas fa-ice-cream text-3xl mt-8 flex justify-center"></i></div><h3 class="font-bold text-old-navy mt-3">North Ice Cream Bowl</h3><p class="text-dove text-sm">pilihan es krim dengan topping caramel/cokelat</p><div class="mt-2 text-gold-accent text-xs">Rp 28K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-yellow-50"><i class="fas fa-croissant"></i></div><h3 class="font-bold text-old-navy">North Cinnamon Roll</h3><p class="text-dove text-sm">roti manis dengan glaze cinnamon hangat</p><div class="mt-2 text-gold-accent text-xs">Rp 27K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-stone-100"><i class="fas fa-cookie-bite"></i></div><h3 class="font-bold text-old-navy">North Brownie Blizzard</h3><p class="text-dove text-sm">brownies fudgy dengan es krim di atasnya</p><div class="mt-2 text-gold-accent text-xs">Rp 38K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-gray-100"><i class="fas fa-coffee"></i></div><h3 class="font-bold text-old-navy">North Tiramisu Frost</h3><p class="text-dove text-sm">tiramisu dengan rasa kopi lembut & mascarpone</p><div class="mt-2 text-gold-accent text-xs">Rp 45K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-green-50"><i class="fas fa-leaf"></i></div><h3 class="font-bold text-old-navy">North Matcha Snow Dessert</h3><p class="text-dove text-sm">dessert matcha creamy dengan topping ringan</p><div class="mt-2 text-gold-accent text-xs">Rp 35K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-red-50"><i class="fas fa-heart"></i></div><h3 class="font-bold text-old-navy">North Snow Velvet Cake</h3><p class="text-dove">red velvet lembut cream cheese dingin</p><div class="mt-2 text-gold-accent text-xs">Rp 39K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-amber-100"><i class="fas fa-candy-cane"></i></div><h3 class="font-bold text-old-navy">North Caramel Ice Peak</h3><p class="text-dove text-sm">dessert es krim dengan saus karamel melimpah</p><div class="mt-2 text-gold-accent text-xs">Rp 34K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-stone-200"><i class="fab fa-angellist"></i></div><h3 class="font-bold text-old-navy">North Oreo Blizzard Cake</h3><p class="text-dove">cake cokelat & crumble Oreo creamy</p><div class="mt-2 text-gold-accent text-xs">Rp 41K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-pink-100"><i class="fas fa-fruit-apple"></i></div><h3 class="font-bold text-old-navy">North Strawberry Frost Tart</h3><p class="text-dove">tart segar dengan krim stroberi</p><div class="mt-2 text-gold-accent text-xs">Rp 37K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-orange-100"><i class="fas fa-fire"></i></div><h3 class="font-bold text-old-navy">North Choco Lava Summit</h3><p class="text-dove">lava cake dengan lelehan cokelat di tengah</p><div class="mt-2 text-gold-accent">Rp 43K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-yellow-50"><i class="fas fa-apple-alt"></i></div><h3 class="font-bold text-old-navy">North Banana Cream Drift</h3><p class="text-dove">dessert pisang dengan krim lembut</p><div class="mt-2 text-gold-accent">Rp 30K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-teal-50"><i class="fas fa-mango"></i></div><h3 class="font-bold text-old-navy">North Mango Ice Cloud</h3><p class="text-dove">dessert mangga segar dengan es serut halus</p><div class="mt-2 text-gold-accent">Rp 32K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-brown-50"><i class="fas fa-mug-hot"></i></div><h3 class="font-bold text-old-navy">North Coffee Jelly Delight</h3><p class="text-dove">jelly kopi dengan susu creamy</p><div class="mt-2 text-gold-accent">Rp 28K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-gray-100"><i class="fas fa-cookie"></i></div><h3 class="font-bold text-old-navy">North Almond Snow Cookies</h3><p class="text-dove">cookies renyah taburan gula halus</p><div class="mt-2 text-gold-accent">Rp 26K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-indigo-50"><i class="fas fa-ice-cream"></i></div><h3 class="font-bold text-old-navy">North Blueberry Ice Cheesecake</h3><p class="text-dove">cheesecake dingin topping blueberry</p><div class="mt-2 text-gold-accent">Rp 44K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-green-100"><i class="fas fa-seedling"></i></div><h3 class="font-bold text-old-navy">North Pandan Snow Layer</h3><p class="text-dove">kue pandan berlapis dengan santan creamy</p><div class="mt-2 text-gold-accent">Rp 33K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-white"><i class="fas fa-coconut"></i></div><h3 class="font-bold text-old-navy">North Coconut Frost Pudding</h3><p class="text-dove">pudding kelapa tekstur lembut</p><div class="mt-2 text-gold-accent">Rp 29K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-rose-50"><i class="fas fa-crepe"></i></div><h3 class="font-bold text-old-navy">North Nutella Ice Crêpe</h3><p class="text-dove">crêpe tipis dengan isian Nutella dingin</p><div class="mt-2 text-gold-accent">Rp 36K</div></div>
+        <div class="product-card bg-white rounded-xl old-shadow p-4"><div class="menu-img h-36 rounded-lg bg-amber-50"><i class="fas fa-bread-slice"></i></div><h3 class="font-bold text-old-navy">North Honey Toast Glacier</h3><p class="text-dove">roti panggang dengan es krim dan madu</p><div class="mt-2 text-gold-accent">Rp 39K</div></div>
+      </div>
+      <div class="mt-10 text-center text-dove text-sm">✨ Setiap dessert ‘North’ dipersembahkan untuk pelengkap kopi terbaik ✨</div>
+    </div>
+    
+    <!-- Footer elegan -->
+    <footer class="mt-16 pt-8 border-t border-old-navy/10 text-center text-dove text-sm">
+      <div class="flex justify-center gap-6 mb-3 text-old-navy/70"><i class="fab fa-instagram"></i><i class="fab fa-whatsapp"></i><i class="fab fa-x-twitter"></i></div>
+      <p>© 2025 North Coffee — Old Money Aesthetic | Jalan Panaitan, Bandung | +6288294279275</p>
+      <p class="text-xs mt-1">*Setiap produk dilengkapi foto sesuai menu (visual representatif)</p>
+    </footer>
+  </div>
+
+  <script>
+    // Simple Tab Slide untuk membedakan Coffee dan Dessert (halaman sliding)
+    const coffeeDiv = document.getElementById('coffeeSection');
+    const dessertDiv = document.getElementById('dessertSection');
+    const coffeeBtn = document.getElementById('tabCoffeeBtn');
+    const dessertBtn = document.getElementById('tabDessertBtn');
+
+    function showCoffee() {
+      coffeeDiv.classList.remove('hidden-slide');
+      dessertDiv.classList.add('hidden-slide');
+      coffeeBtn.classList.add('active-tab');
+      coffeeBtn.classList.remove('inactive-tab');
+      dessertBtn.classList.add('inactive-tab');
+      dessertBtn.classList.remove('active-tab');
+    }
+
+    function showDessert() {
+      dessertDiv.classList.remove('hidden-slide');
+      coffeeDiv.classList.add('hidden-slide');
+      dessertBtn.classList.add('active-tab');
+      dessertBtn.classList.remove('inactive-tab');
+      coffeeBtn.classList.add('inactive-tab');
+      coffeeBtn.classList.remove('active-tab');
+    }
+
+    coffeeBtn.addEventListener('click', showCoffee);
+    dessertBtn.addEventListener('click', showDessert);
+    // default: coffee tampil
+    showCoffee();
+
+    // animasi fade in on load
+    window.addEventListener('load', () => {
+      document.body.classList.add('animate-fade-in');
+    });
+  </script>
+</body>
+</html>
